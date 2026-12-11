@@ -309,6 +309,8 @@ contains the code to load and process the optimisation results (stored in the
 `results` directory) as well as the code to produce all results figures and
 tables used in the paper and supplementary material.
 
+[PAPER_AND_CODE_NOTES.md](PAPER_AND_CODE_NOTES.md) records four places where the paper or its supplementary material describes the analysis slightly differently from this code. None of them changes the best-median method on any problem.
+
 ## Incorporation of additional test problems and acquisition functions
 
 The jupyter notebook
