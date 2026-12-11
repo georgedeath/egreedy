@@ -1,0 +1,23 @@
+# Notes on the paper and the analysis code
+
+These notes record four places where the text of the paper (ACM TELO, 2021) or its supplementary material describes the analysis slightly differently from the code in this repository. The published tables were produced by the code. None of the four changes the best-median method on any problem. Line numbers refer to commit 4ab1a99.
+
+## 1. Order of operations in the regret
+
+The caption of Table 2 describes the median absolute distance from the optimum after 250 evaluations. The code first takes the absolute distance of every evaluation to the stored optimum `yopt` and then the cumulative minimum (`egreedy/util/plotting.py`, lines 75 and 78). The docstring of `process_results` (lines 36 to 38) describes the returned array as the best function values seen, while it holds these cumulative minima of distances.
+
+The two orders give the same value when `yopt` is the true minimum. On logSixHumpCamel it is not: `yopt` is evaluated at the optimum location rounded to four decimals (`egreedy/test_problems/synthetic_problems.py`, lines 341 and 342), so the stored value, -9.54474, lies about 4.3e-4 above the true minimum, -9.54516, and many runs evaluate points below it. Recomputing the regret against the more accurate minimum changes the exact logSixHumpCamel values in Table 2 and one equivalence annotation there, but not the best-median method.
+
+## 2. Scaling of the MAD
+
+The text defines the tabulated MAD as the median absolute deviation from the median, with no scale factor. The code uses `scipy.stats.median_absolute_deviation` (`egreedy/util/plotting.py`, lines 10 and 731), whose default `scale=1.4826` gives the normal-consistent estimator, so the tabulated values are 1.4826 times the unscaled MAD. The medians are not affected. Newer SciPy versions deprecate this function in favour of `scipy.stats.median_abs_deviation`, whose default is `scale=1.0`; passing `scale=1.4826` reproduces the published values.
+
+## 3. Sidedness of the Wilcoxon test
+
+The text describes the test for equivalence to the best method as a one-sided paired Wilcoxon signed-rank test with Holm correction. The code calls `scipy.stats.wilcoxon` with its default two-sided alternative (`egreedy/util/plotting.py`, line 748). In Table 2 this changes the equivalence annotations on WangFreitas and logRosenbrock. In the supplementary table of results on the untransformed functions, PI on Hartmann6, Exploit on Rosenbrock and EI on StyblinskiTang are shaded as equivalent under the two-sided test and would not be under the one-sided test. Medians and best-median methods are not affected.
+
+## 4. The gSobol expression in the supplementary material
+
+The supplementary material prints the gSobol term as the product over i of (4x_i - a_i)/2. The implemented function is the standard form of González et al. (2016, Batch Bayesian optimization via local penalization), the product over i of (|4x_i - 2| + a_i)/(1 + a_i) with a_i = 1 (`egreedy/test_problems/synthetic_problems.py`, classes `logGSobol` and `GSobol`, lines 497 and 534). As printed, the term can be zero or negative, so its logarithm is not always defined. The published results use the implemented function.
+
+These points came up in an independent reproduction of the paper (https://github.com/jianxhou/exploration-or-numerics, Section 4.2 of the report) and were confirmed by the first author in June 2026.
