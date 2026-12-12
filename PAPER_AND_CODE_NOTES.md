@@ -22,6 +22,22 @@ Using the stated one-sided test changes the light-grey shading for WangFreitas a
 
 ## 4. The gSobol expression in the supplementary material
 
-The supplementary material prints the gSobol term as the product over i of (4x_i - a_i)/2. The implemented function is the standard form of González et al. (2016, Batch Bayesian optimization via local penalization), the product over i of (|4x_i - 2| + a_i)/(1 + a_i) with a_i = 1 (`egreedy/test_problems/synthetic_problems.py`, classes `logGSobol` and `GSobol`, lines 497 and 534). As printed, the term can be zero or negative, so its logarithm is not always defined. The published results use the implemented function.
+The supplementary material gives the gSobol function as
 
-These points came up in an independent reproduction of the paper (https://github.com/jianxhou/exploration-or-numerics, Section 4.2 of the report) and were confirmed by the first author in June 2026.
+$$
+g(\mathbf{x}) = \prod_{i=1}^{D} \frac{4x_i - a_i}{2}.
+$$
+
+The implementation follows González et al. (2016), *Batch Bayesian Optimization via Local Penalization*, and uses
+
+$$
+g(\mathbf{x}) = \prod_{i=1}^{D} \frac{|4x_i - 2| + a_i}{1 + a_i},
+$$
+
+where $a_i = 1$ for all $i$ and $D = 10$ (`egreedy/test_problems/synthetic_problems.py`, classes `logGSobol` and `GSobol`, lines 497 and 534).
+
+The expression in the supplementary material can take non-positive values, for which the logarithm is undefined. The published results use the implemented function.
+
+---
+
+Jianxiu Hou identified these four discrepancies during an [independent reproduction of the paper](https://github.com/jianxhou/exploration-or-numerics). The first author confirmed them in June 2026. Further details are given in Section 4.2 of the accompanying report.
