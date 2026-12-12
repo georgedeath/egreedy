@@ -16,7 +16,9 @@ The text defines the tabulated MAD as the median absolute deviation from the med
 
 ## 3. Sidedness of the Wilcoxon test
 
-The text describes the test for equivalence to the best method as a one-sided paired Wilcoxon signed-rank test with Holm correction. The code calls `scipy.stats.wilcoxon` with its default two-sided alternative (`egreedy/util/plotting.py`, line 748). In Table 2 this changes the equivalence annotations on WangFreitas and logRosenbrock. In the supplementary table of results on the untransformed functions, PI on Hartmann6, Exploit on Rosenbrock and EI on StyblinskiTang are shaded as equivalent under the two-sided test and would not be under the one-sided test. Medians and best-median methods are not affected.
+The paper describes a one-sided paired Wilcoxon signed-rank test with Holm correction to determine whether each method performs significantly worse than the method with the lowest median regret. The code calls `scipy.stats.wilcoxon` with its default two-sided alternative (`egreedy/util/plotting.py`, line 748).
+
+Using the stated one-sided test changes the light-grey shading for WangFreitas and logRosenbrock in Table 2. In the supplementary table of results for the untransformed functions, three entries would lose their light-grey shading, namely PI on Hartmann6, Exploit on Rosenbrock and EI on StyblinskiTang. These differences affect only the statistical significance annotations.
 
 ## 4. The gSobol expression in the supplementary material
 
