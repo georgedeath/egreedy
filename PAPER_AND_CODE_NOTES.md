@@ -2,11 +2,13 @@
 
 These notes document four discrepancies between the paper (ACM TELO, 2021), its supplementary material and the code in this repository. The published tables were generated using the released code. None of these discrepancies affects which method achieved the lowest median regret on any of the test problems. Line numbers refer to commit `4ab1a99`.
 
-## 1. Order of operations in the regret
+## 1. Calculation of regret
 
-The caption of Table 2 describes the median absolute distance from the optimum after 250 evaluations. The code first takes the absolute distance of every evaluation to the stored optimum `yopt` and then the cumulative minimum (`egreedy/util/plotting.py`, lines 75 and 78). The docstring of `process_results` (lines 36 to 38) describes the returned array as the best function values seen, while it holds these cumulative minima of distances.
+The caption of Table 2 describes the median absolute distance from the optimum after 250 evaluations. The code calculates the absolute distance of each observed function value from the stored optimum `yopt` before taking the cumulative minimum (`egreedy/util/plotting.py`, lines 75 and 78). The docstring of `process_results` (lines 36 to 38) describes the returned array as containing the best function values observed, although it contains the cumulative minimum of these absolute distances.
 
-The two orders give the same value when `yopt` is the true minimum. On logSixHumpCamel it is not: `yopt` is evaluated at the optimum location rounded to four decimals (`egreedy/test_problems/synthetic_problems.py`, lines 341 and 342), so the stored value, -9.54474, lies about 4.3e-4 above the true minimum, -9.54516, and many runs evaluate points below it. Recomputing the regret against the more accurate minimum changes the exact logSixHumpCamel values in Table 2 and one equivalence annotation there, but not the best-median method.
+Taking the absolute distance from the optimum before or after calculating the cumulative minimum gives the same result when `yopt` is the true minimum. However, for logSixHumpCamel, the code evaluates `yopt` at the approximate coordinates (0.0898, -0.7126) (`egreedy/test_problems/synthetic_problems.py`, lines 341 and 342). The stored value of -9.54474 is approximately 4.3e-4 above the true minimum of -9.54516, and many runs contain observations below the stored value.
+
+Recalculating regret using the more accurate minimum changes the reported regret values for logSixHumpCamel in Table 2. Exploit loses its light-grey shading and ε-RS still has the lowest median regret.
 
 ## 2. Scaling of the MAD
 
