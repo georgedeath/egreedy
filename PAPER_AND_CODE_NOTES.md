@@ -12,7 +12,9 @@ Recalculating regret using the more accurate minimum changes the reported regret
 
 ## 2. Scaling of the MAD
 
-The text defines the tabulated MAD as the median absolute deviation from the median, with no scale factor. The code uses `scipy.stats.median_absolute_deviation` (`egreedy/util/plotting.py`, lines 10 and 731), whose default `scale=1.4826` gives the normal-consistent estimator, so the tabulated values are 1.4826 times the unscaled MAD. The medians are not affected. Newer SciPy versions deprecate this function in favour of `scipy.stats.median_abs_deviation`, whose default is `scale=1.0`; passing `scale=1.4826` reproduces the published values.
+The paper defines the median absolute deviation (MAD) as the median of the absolute deviations from the median. The code uses `scipy.stats.median_absolute_deviation` (`egreedy/util/plotting.py`, lines 10 and 731), whose default scale factor of 1.4826 gives an estimate of the standard deviation for normally distributed data. The reported MADs are therefore 1.4826 times the unscaled values. The medians are unaffected.
+
+More recent versions of SciPy have replaced this function with `scipy.stats.median_abs_deviation`, which divides the unscaled MAD by its `scale` parameter (default 1.0). Passing `scale=1/1.4826` therefore reproduces the published values.
 
 ## 3. Sidedness of the Wilcoxon test
 
