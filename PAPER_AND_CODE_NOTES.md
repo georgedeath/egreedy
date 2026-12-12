@@ -1,6 +1,6 @@
 # Notes on the paper and the analysis code
 
-These notes record four places where the text of the paper (ACM TELO, 2021) or its supplementary material describes the analysis slightly differently from the code in this repository. The published tables were produced by the code. None of the four changes the best-median method on any problem. Line numbers refer to commit 4ab1a99.
+These notes document four discrepancies between the paper (ACM TELO, 2021), its supplementary material and the code in this repository. The published tables were generated using the released code. None of these discrepancies affects which method achieved the lowest median regret on any of the test problems. Line numbers refer to commit `4ab1a99`.
 
 ## 1. Order of operations in the regret
 
