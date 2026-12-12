@@ -309,6 +309,8 @@ contains the code to load and process the optimisation results (stored in the
 `results` directory) as well as the code to produce all results figures and
 tables used in the paper and supplementary material.
 
+The [notes on the paper and the analysis code](PAPER_AND_CODE_NOTES.md) describe four discrepancies between the paper, its supplementary material and the code in this repository. None affects which method achieved the lowest median regret on any of the test problems.
+
 ## Incorporation of additional test problems and acquisition functions
 
 The jupyter notebook
